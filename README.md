@@ -4,7 +4,7 @@ Its exactly what it sounds like. A TTS generator to replicate the ADAM voice fro
 
 ## Installation
 
-```python -m pip install https://github.com/dummydud3/adam-tts/archive/refs/heads/main.zip```
+```python -m pip install https://github.com/Dummydud3/adam-tts/archive/refs/heads/main.zip```
 
 ## Usage
 
