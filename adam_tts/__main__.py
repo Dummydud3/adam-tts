@@ -6,13 +6,14 @@ from . import EFFECTS, synthesize
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Generate ADAM TTS.")
     parser.add_argument("text", help="English text in quotes")
-    parser.add_argument("-o", "--output", required=True, help="Destination WAV file")
+    parser.add_argument("-o", "--output", required=True,
+                        help="Destination .wav or .bfstm file (format selected by extension)")
     parser.add_argument("--speed", type=float, default=1, help="Speaking speed, 0.70 to 1.35 (default 1)")
     parser.add_argument("--pause", type=float, default=1, help="Pause length, 0.45 to 2 (default 1)")
     parser.add_argument("--effect", choices=EFFECTS, default="network")
     parser.add_argument("--rule", action="append", default=[], metavar="WORD=SOUNDS",
                         help='Pronunciation override, e.g. "ZDR=zee dee are". Repeat for more words.')
-    parser.add_argument("--force", dest="overwrite", action="store_true", help="Replace an existing WAV")
+    parser.add_argument("--force", dest="overwrite", action="store_true", help="Replace an existing output file")
     args = vars(parser.parse_args(argv))
     rules = args.pop("rule")
     if any("=" not in item for item in rules):

@@ -8,18 +8,26 @@ Its exactly what it sounds like. A TTS generator to replicate the ADAM voice fro
 
 ## Usage
 
-### Standalone:
-```adam-tts "Samus, return to the ship" -o output.wav```
+For a local checkout, run `python -m pip install .` from the project directory.
+The output filename selects WAV or BFSTM.
+
+### Command line
+
+```sh
+adam-tts "Samus, return to the ship." -o output.wav
+adam-tts "Samus, return to the ship." -o output.bfstm
+```
+
 
 ### Python API
-```
+
+```python
 from adam_tts import synthesize
 
-sythesize("Mission complete.", "output.wav")
-```
-or if you're funny and want to keep it in memory:
-```
-from adam_tts import synthesize
+synthesize("Mission complete.", "output.wav")
+synthesize("Mission complete.", "output.bfstm")
 
-wav_bytes = sythesize("Mission complete.")
+# Return audio in memory without writing a file.
+wav_bytes = synthesize("Mission complete.")
+bfstm_bytes = synthesize("Mission complete.", format="bfstm")
 ```
