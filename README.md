@@ -9,7 +9,7 @@ Its exactly what it sounds like. A TTS generator to replicate the ADAM voice fro
 ## Usage
 
 For a local checkout, run `python -m pip install .` from the project directory.
-The output filename selects WAV or BFSTM.
+The output filename selects WAV, BFSTM or BLUT.
 
 ### Command line
 
@@ -30,4 +30,20 @@ synthesize("Mission complete.", "output.bfstm")
 # Return audio in memory without writing a file.
 wav_bytes = synthesize("Mission complete.")
 bfstm_bytes = synthesize("Mission complete.", format="bfstm")
+```
+
+### Network Station audio and timing
+
+Generate `hint.bfstm` and `hint.blut` together from one speech render.
+
+```sh
+adam-tts "A Progressive Beam can be found in Artaria." -o hint.bfstm --blut
+```
+
+
+```python
+from adam_tts import synthesize_station
+
+audio_bytes, blut_bytes = synthesize_station("Mission complete.")
+synthesize_station("Mission complete.", "hint.bfstm")  # Also writes hint.blut
 ```
