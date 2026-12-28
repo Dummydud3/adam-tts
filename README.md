@@ -17,7 +17,7 @@ from adam_tts import synthesize
 
 sythesize("Mission complete.", "output.wav")
 ```
-or my if you're funny and want to keep it in memory:
+or if you're funny and want to keep it in memory:
 ```
 from adam_tts import synthesize
 
