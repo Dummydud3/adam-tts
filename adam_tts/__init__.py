@@ -1,6 +1,7 @@
 
 import io
 import wave
+from functools import cache
 from pathlib import Path
 
 EFFECTS = ("network", "gunship", "chamber", "radio")
@@ -66,6 +67,17 @@ def synthesize_station(text: str, output: str | Path | None = None, *, speed: fl
         _write(output, audio, overwrite)
         _write(output.with_suffix(".blut"), table, overwrite)
     return audio, table
+
+
+@cache
+def silent_station() -> tuple[bytes, bytes]:
+    """Return 100 ms of silent BFSTM audio and its matching BLUT."""
+    import numpy as np
+    from .bfstm import encode_bfstm
+    from .blut import encode_blut
+
+    pcm = np.zeros(2205, dtype=np.int16)
+    return encode_bfstm(pcm), encode_blut(pcm)
 
 
 def _check_output(path, overwrite):

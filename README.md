@@ -42,8 +42,9 @@ adam-tts "A Progressive Beam can be found in Artaria." -o hint.bfstm --blut
 
 
 ```python
-from adam_tts import synthesize_station
+from adam_tts import silent_station, synthesize_station
 
 audio_bytes, blut_bytes = synthesize_station("Mission complete.")
+silent_audio, silent_blut = silent_station()  # 100 ms of silence
 synthesize_station("Mission complete.", "hint.bfstm")  # Also writes hint.blut
 ```
